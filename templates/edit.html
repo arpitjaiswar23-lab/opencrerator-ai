@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} · OpenCreator AI{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← All projects</a>
+<div class="section-heading">
+  <div><p class="eyebrow">PROJECT EDITOR</p><h1>Edit your project</h1></div>
+  <span class="count">Saved locally on this computer</span>
+</div>
+<form method="post" action="{{ url_for('save_project', project_id=project.id) }}" class="panel editor">
+  <label>Project title<input name="title" maxlength="100" required value="{{ project.title }}"></label>
+  <label>Description<input name="description" maxlength="500" value="{{ project.description }}"></label>
+  <label>Video script<textarea name="script" rows="14" placeholder="Write or paste your original narration script here...">{{ project.script }}</textarea></label>
+  <label>Subtitles (SRT format)<textarea name="subtitles" rows="12" placeholder="1&#10;00:00:00,000 --> 00:00:03,000&#10;Your subtitle text...">{{ project.subtitles }}</textarea></label>
+  <div class="actions"><button type="submit">Save changes</button></div>
+</form>
+<div class="export-row">
+  <a class="button secondary" href="{{ url_for('export_project', project_id=project.id, kind='script') }}">Export script (.txt)</a>
+  <a class="button secondary" href="{{ url_for('export_project', project_id=project.id, kind='subtitles') }}">Export subtitles (.srt)</a>
+  <form method="post" action="{{ url_for('delete_project', project_id=project.id) }}" onsubmit="return confirm('Delete this project permanently?')">
+    <button class="danger" type="submit">Delete project</button>
+  </form>
+</div>
+{% endblock %}

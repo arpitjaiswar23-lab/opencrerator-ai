@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Projects · OpenCreator AI{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">YOUR WORKSPACE</p>
+    <h1>Plan your next video.</h1>
+    <p class="muted">Keep scripts and subtitle drafts together in one simple local workspace.</p>
+  </div>
+</section>
+<section class="panel">
+  <h2>Create a project</h2>
+  <form method="post" action="{{ url_for('create_project') }}" class="create-form">
+    <label>Project title<input name="title" maxlength="100" required placeholder="e.g. What If Deku Inherited One For All?"></label>
+    <label>Short description<input name="description" maxlength="500" placeholder="Optional project notes"></label>
+    <button type="submit">Create project</button>
+  </form>
+</section>
+<section class="projects">
+  <div class="section-heading"><h2>Your projects</h2><span class="count">{{ projects|length }} total</span></div>
+  {% if projects %}
+    <div class="project-grid">
+      {% for project in projects %}
+        <article class="project-card">
+          <h3>{{ project.title }}</h3>
+          <p class="muted">{{ project.description or "No description yet." }}</p>
+          <p class="small">Updated {{ project.updated_at[:10] }}</p>
+          <a class="button secondary" href="{{ url_for('edit_project', project_id=project.id) }}">Open project</a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">No projects yet. Create your first project above.</div>
+  {% endif %}
+</section>
+{% endblock %}
